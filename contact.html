@@ -1,1 +1,87 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Fluxurious Tech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Fluxurious Tech</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Let's Talk About Your Project</h1>
+    <p>
+        Have an idea? We are ready to help you
+        turn your ideas into digital solutions.
+    </p>
+</section>
+
+<section class="contact">
+    <h2>Get In Touch</h2>
+
+    <form>
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea placeholder="Your Message"></textarea>
+        <button type="button" class="btn">Send Message</button>
+    </form>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+(function() {
+  emailjs.init({
+    publicKey: "_azNKiS6b8P1MUnJ9"
+  });
+})();
+      </script>
+  <script>
+document.getElementById("contact-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const form = this;
+    const button = form.querySelector("button");
+
+    button.disabled = true;
+    button.innerText = "Sending...";
+
+    const serviceID = "service_fluxurious";
+    const ownerTemplateID = "template_czdobaq";
+    const userTemplateID = "template_ry659za";
+
+    const formData = {
+        user_name: form.user_name.value,
+        user_email: form.user_email.value,
+        message: form.message.value
+    };
+
+    Promise.all([
+        emailjs.send(serviceID, ownerTemplateID, formData),
+        emailjs.send(serviceID, userTemplateID, formData)
+    ])
+    .then(function() {
+        alert("Message sent successfully!");
+        form.reset();
+    })
+    .catch(function(error) {
+        alert("Message could not be sent. Please try again.");
+        console.log(error);
+    })
+    .finally(function() {
+        button.disabled = false;
+        button.innerText = "Send Message";
+    });
+});
+  </script>
+</body>
+</html>
 
