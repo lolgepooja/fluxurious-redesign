@@ -73,7 +73,7 @@ document.getElementById("contact-form").addEventListener("submit", function(even
         emailjs.send(serviceID, userTemplateID, formData)
     ])
     .then(function() {
-        alert("Message sent successfully!");
+        form.insertAdjacentHTML("afterend", '<p class="success-message">Thank you! Your message has been sent successfully.</p>');
         form.reset();
     })
     .catch(function(error) {
