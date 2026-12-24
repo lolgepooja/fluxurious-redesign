@@ -48,7 +48,8 @@
   });
 })();
       </script>
-  <script>
+
+<script>
 document.getElementById("contact-form").addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -65,9 +66,8 @@ document.getElementById("contact-form").addEventListener("submit", function(even
     const formData = {
         user_name: form.user_name.value,
         user_email: form.user_email.value,
-        message: form.message.value
-      time: new 
-      Date().toLocaleString(),
+        message: form.message.value,
+        time: new Date().toLocaleString()
     };
 
     Promise.all([
@@ -87,8 +87,8 @@ document.getElementById("contact-form").addEventListener("submit", function(even
         button.innerText = "Send Message";
     });
 });
-  </script>
-  
+</script>
+
 <footer class="footer">
     <h2>Fluxurious Tech</h2>
     <p>Turning Ideas Into Digital Solutions</p>
