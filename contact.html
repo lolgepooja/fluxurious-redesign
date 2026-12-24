@@ -66,6 +66,8 @@ document.getElementById("contact-form").addEventListener("submit", function(even
         user_name: form.user_name.value,
         user_email: form.user_email.value,
         message: form.message.value
+      time: new 
+      Date().toLocaleString(),
     };
 
     Promise.all([
@@ -86,5 +88,21 @@ document.getElementById("contact-form").addEventListener("submit", function(even
     });
 });
   </script>
+  
+<footer class="footer">
+    <h2>Fluxurious Tech</h2>
+    <p>Turning Ideas Into Digital Solutions</p>
+
+    <div class="social-links">
+        <a href="#" target="_blank">Instagram</a>
+        <a href="#" target="_blank">LinkedIn</a>
+        <a href="#" target="_blank">Facebook</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 Fluxurious Tech. All Rights Reserved.
+    </p>
+</footer>
+
 </body>
 </html>
